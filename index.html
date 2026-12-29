@@ -1,72 +1,192 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Formulaire d'inscription">
-  <title>Inscription</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ombres de la Nuit</title>
   <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; min-height: 100vh; padding: 24px;
-      display: grid; place-items: center;
-      font-family: Arial, sans-serif; background: #f3f5f9; color: #172033;
-    }
-    .card {
-      width: 100%; max-width: 440px; padding: 30px;
-      background: white; border-radius: 18px;
-      box-shadow: 0 12px 35px rgba(20, 35, 70, .10);
-    }
-    h1 { margin: 0 0 8px; text-align: center; }
-    .intro { margin: 0 0 24px; text-align: center; color: #667085; }
-    label { display: block; margin: 15px 0 7px; font-weight: 600; }
-    input {
-      width: 100%; padding: 13px 14px; border: 1px solid #ccd3df;
-      border-radius: 9px; font-size: 16px;
-    }
-    input:focus { outline: 2px solid #9bb8ff; border-color: #3867e8; }
-    button {
-      width: 100%; margin-top: 22px; padding: 14px;
-      border: 0; border-radius: 9px; background: #2457d6;
-      color: white; font-size: 16px; font-weight: 700; cursor: pointer;
-    }
-    button:hover { background: #1946b8; }
-    #message { margin-top: 16px; text-align: center; color: #475467; }
-    .note { margin-top: 18px; font-size: 12px; color: #7a8495; text-align: center; }
+    body { font-family: system-ui, sans-serif; background: #f3f4f6; margin: 0; padding: 18px; }
+    body.dark { background: #0b0b0c; color: #f9fafb; }
+    .box { max-width: 420px; margin: 0 auto; background: #fff; color: #111827; padding: 22px; border-radius: 16px; }
+    body.dark .box { background: #161618; color: #f9fafb; border: 1px solid #27272a; }
+    .hidden { display: none; }
+    button { width: 100%; padding: 13px; border: 0; border-radius: 10px; font-weight: 700; cursor: pointer; margin-top: 10px; }
+    .primary { background: #2563eb; color: #fff; }
+    .orange { background: #f97316; color: #fff; }
+    .light { background: #e5e7eb; color: #111827; }
+    .danger { background: #dc2626; color: #fff; }
+    input, select { width: 100%; padding: 11px; margin: 6px 0 12px; border: 1px solid #d1d5db; border-radius: 10px; box-sizing: border-box; }
+    .wait-box { background: #fffbeb; border: 1px solid #fde68a; color: #111827; padding: 14px; border-radius: 12px; line-height: 1.7; }
+    .solde { background: linear-gradient(135deg, #f59e0b, #f97316); color: #111827; padding: 18px; border-radius: 14px; margin-bottom: 14px; font-weight: 800; }
+    .task { border: 1px solid #27272a; border-radius: 12px; padding: 12px; margin-bottom: 10px; }
   </style>
 </head>
 <body>
-  <main class="card">
-    <h1>Créer un compte</h1>
-    <p class="intro">Remplissez le formulaire pour vous inscrire.</p>
+  <!-- 1. ACCUEIL -->
+  <div class="box" id="view-home">
+    <h2>Ombres de la Nuit</h2>
+    <button class="orange" type="button" onclick="openSignup('STANDARD')">Standard — 6 300 FCFA</button>
+    <button class="primary" type="button" onclick="openLogin()">Se connecter</button>
+  </div>
 
-    <form id="signup-form">
-      <label for="fullname">Nom et prénom</label>
-      <input id="fullname" name="fullname" type="text" autocomplete="name" required>
+  <!-- 2. INSCRIPTION -->
+  <div class="box hidden" id="view-signup">
+    <h2>Créer un compte</h2>
+    <input id="s-email" type="email" placeholder="votre@email.com" required />
+    <input id="s-pass" type="password" placeholder="Mot de passe" required />
+    <select id="s-pays">
+      <option>Bénin</option>
+      <option>Côte d'Ivoire</option>
+      <option>Sénégal</option>
+      <option>Togo</option>
+    </select>
+    <button class="orange" type="button" onclick="signup()">Valider l'inscription</button>
+    <button class="light" type="button" onclick="show('view-home')">Retour</button>
+  </div>
 
-      <label for="email">Adresse e-mail</label>
-      <input id="email" name="email" type="email" autocomplete="email" required>
+  <!-- 3. CONNEXION -->
+  <div class="box hidden" id="view-login">
+    <h2>Connexion</h2>
+    <input id="l-email" type="email" placeholder="votre@email.com" required />
+    <input id="l-pass" type="password" placeholder="Mot de passe" required />
+    <button class="primary" type="button" onclick="login()">Se connecter</button>
+    <button class="light" type="button" onclick="show('view-home')">Retour</button>
+  </div>
 
-      <label for="phone">Numéro WhatsApp (facultatif)</label>
-      <input id="phone" name="phone" type="tel" autocomplete="tel">
+  <!-- 4. COMPTE EN ATTENTE -->
+  <div class="box hidden" id="view-wait">
+    <h2>⏳ Compte en attente</h2>
+    <div class="wait-box">
+      <div><strong>Email :</strong> <span id="w-email"></span></div>
+      <div><strong>Pays :</strong> <span id="w-pays"></span></div>
+      <div><strong>Formule :</strong> <span id="w-formule"></span></div>
+    </div>
+    <button class="primary" type="button" onclick="activatePin()">Activer (PIN 1234)</button>
+    <button class="danger" type="button" onclick="logout()">Se déconnecter</button>
+  </div>
 
-      <label for="password">Mot de passe</label>
-      <input id="password" name="password" type="password" minlength="8"
-             autocomplete="new-password" required>
-
-      <button type="submit">S'inscrire</button>
-      <p id="message" role="status" aria-live="polite"></p>
-    </form>
-
-    <p class="note">Démo : ce formulaire n'enregistre pas encore les inscriptions.</p>
-  </main>
+  <!-- 5. TABLEAU DE BORD + 8 TÂCHES (75 000 FCFA) -->
+  <div class="box hidden" id="view-dash">
+    <div class="solde">
+      <div>Solde : <span id="d-solde">0</span> FCFA</div>
+      <div style="font-size:13px; margin-top:4px;">Likes : <span id="d-likes">0</span> / 8</div>
+    </div>
+    <div id="tasks"></div>
+    <button class="danger" type="button" onclick="logout()">Se déconnecter</button>
+  </div>
 
   <script>
-    document.getElementById('signup-form').addEventListener('submit', function (event) {
-      event.preventDefault();
-      document.getElementById('message').textContent =
-        "Le formulaire fonctionne visuellement. Il faudra le connecter à une base de données pour enregistrer les inscriptions.";
-    });
+    var PIN = '1234';
+    var TASKS = [
+      { id: 1, label: 'Photo 1', gain: 7500 },
+      { id: 2, label: 'Photo 2', gain: 7500 },
+      { id: 3, label: 'Photo 3', gain: 7500 },
+      { id: 4, label: 'Vidéo 1', gain: 10500 },
+      { id: 5, label: 'Vidéo 2', gain: 10500 },
+      { id: 6, label: 'Vidéo 3', gain: 10500 },
+      { id: 7, label: 'Vidéo 4', gain: 10500 },
+      { id: 8, label: 'Vidéo 5', gain: 10500 }
+    ];
+
+    function show(id) {
+      ['view-home', 'view-signup', 'view-login', 'view-wait', 'view-dash'].forEach(function (v) {
+        document.getElementById(v).classList.add('hidden');
+      });
+      document.getElementById(id).classList.remove('hidden');
+      document.body.classList.toggle('dark', id === 'view-dash');
+    }
+
+    function getUsers() { return JSON.parse(localStorage.getItem('vl_users') || '[]'); }
+    function setUsers(u) { localStorage.setItem('vl_users', JSON.stringify(u)); }
+    function current() { return JSON.parse(localStorage.getItem('vl_cur') || 'null'); }
+
+    function saveCurrent(u) {
+      localStorage.setItem('vl_cur', JSON.stringify(u));
+      var users = getUsers().map(function (x) { return x.email === u.email ? u : x; });
+      setUsers(users);
+    }
+
+    function openSignup(formule) { window._formule = formule; show('view-signup'); }
+    function openLogin() { show('view-login'); }
+
+    function signup() {
+      var email = document.getElementById('s-email').value.trim().toLowerCase();
+      var pass = document.getElementById('s-pass').value;
+      var pays = document.getElementById('s-pays').value;
+      if (!email || !pass) return alert('Remplissez e-mail et mot de passe.');
+
+      var users = getUsers();
+      var user = { email: email, pass: pass, pays: pays, formule: window._formule || 'STANDARD', active: false, solde: 0, likes: [] };
+      users = users.filter(function (x) { return x.email !== email; }).concat([user]);
+      setUsers(users);
+      saveCurrent(user);
+      renderUser(user);
+    }
+
+    function login() {
+      var email = document.getElementById('l-email').value.trim().toLowerCase();
+      var pass = document.getElementById('l-pass').value;
+      var found = getUsers().find(function (x) { return x.email === email && x.pass === pass; });
+      if (!found) return alert('Identifiants invalides.');
+      saveCurrent(found);
+      renderUser(found);
+    }
+
+    function renderUser(u) {
+      if (u.active) {
+        renderDash(u);
+        show('view-dash');
+      } else {
+        document.getElementById('w-email').textContent = u.email;
+        document.getElementById('w-pays').textContent = u.pays;
+        document.getElementById('w-formule').textContent = u.formule;
+        show('view-wait');
+      }
+    }
+
+    function activatePin() {
+      var pin = prompt('Entrez le PIN admin :');
+      if (pin !== PIN) return alert('PIN incorrect.');
+      var u = current();
+      if (!u) return;
+      u.active = true;
+      saveCurrent(u);
+      renderUser(u);
+    }
+
+    function renderDash(u) {
+      document.getElementById('d-solde').textContent = (u.solde || 0).toLocaleString('fr-FR');
+      document.getElementById('d-likes').textContent = (u.likes || []).length;
+      document.getElementById('tasks').innerHTML = TASKS.map(function (t) {
+        var done = (u.likes || []).indexOf(t.id) !== -1;
+        return '<div class="task"><strong>' + t.label + '</strong> (+' + t.gain.toLocaleString('fr-FR') + ' FCFA)' +
+          '<button class="' + (done ? 'light' : 'primary') + '" type="button" onclick="likeTask(' + t.id + ')">' +
+          (done ? '❤️ Liké' : '♡ Liker') + '</button></div>';
+      }).join('');
+    }
+
+    function likeTask(id) {
+      var u = current();
+      var t = TASKS.find(function (x) { return x.id === id; });
+      if (!u || !t) return;
+      u.likes = u.likes || [];
+      if (u.likes.indexOf(id) === -1) {
+        u.likes.push(id);
+        u.solde = (u.solde || 0) + t.gain;
+        saveCurrent(u);
+      }
+      renderDash(u);
+    }
+
+    function logout() {
+      localStorage.removeItem('vl_cur');
+      show('view-home');
+    }
+
+    (function init() {
+      var u = current();
+      if (u) renderUser(u);
+    })();
   </script>
 </body>
 </html>
