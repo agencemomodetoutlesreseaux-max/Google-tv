@@ -5,122 +5,439 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Ombres de la Nuit</title>
   <style>
-    body { font-family: system-ui, sans-serif; background: #f3f4f6; margin: 0; padding: 18px; }
-    body.dark { background: #0b0b0c; color: #f9fafb; }
-    .box { max-width: 420px; margin: 0 auto; background: #fff; color: #111827; padding: 22px; border-radius: 16px; }
-    body.dark .box { background: #161618; color: #f9fafb; border: 1px solid #27272a; }
-    .hidden { display: none; }
-    button { width: 100%; padding: 13px; border: 0; border-radius: 10px; font-weight: 700; cursor: pointer; margin-top: 10px; }
-    .primary { background: #2563eb; color: #fff; }
-    .orange { background: #f97316; color: #fff; }
-    .light { background: #e5e7eb; color: #111827; }
-    .danger { background: #dc2626; color: #fff; }
-    input, select { width: 100%; padding: 11px; margin: 6px 0 12px; border: 1px solid #d1d5db; border-radius: 10px; box-sizing: border-box; }
+    :root {
+      --bg: #f3f4f6;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --blue: #2563eb;
+      --green: #16a34a;
+      --orange: #f97316;
+      --yellow: #f59e0b;
+      --red: #dc2626;
+      --dark-bg: #0b0b0c;
+      --dark-card: #161618;
+      --dark-border: #27272a;
+      --dark-text: #f9fafb;
+      --dark-muted: #9ca3af;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 18px 14px 96px;
+    }
+    body.dark {
+      background: var(--dark-bg);
+      color: var(--dark-text);
+      padding: 0 0 88px;
+    }
+    .wrap {
+      max-width: 440px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 20px;
+      padding: 24px 18px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.06);
+    }
+    .hidden { display: none !important; }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: 12px;
+      border: 0;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      text-align: center;
+      margin-top: 10px;
+    }
+    .btn-blue { background: var(--blue); color: #fff; }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-orange { background: var(--orange); color: #fff; }
+    .btn-light { background: #e5e7eb; color: #111827; }
+    .btn-red { background: var(--red); color: #fff; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; color: #374151; }
+    .field input, .field select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 15px;
+      background: #fff;
+      color: #111827;
+    }
+    .plan { border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
     .wait-box { background: #fffbeb; border: 1px solid #fde68a; color: #111827; padding: 14px; border-radius: 12px; line-height: 1.7; }
-    .solde { background: linear-gradient(135deg, #f59e0b, #f97316); color: #111827; padding: 18px; border-radius: 14px; margin-bottom: 14px; font-weight: 800; }
-    .task { border: 1px solid #27272a; border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+
+    /* Header sombre */
+    .top-bar {
+      background: #1a1b1e;
+      border-bottom: 1px solid var(--dark-border);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 14px; line-height: 1.05; }
+    .brand-icon {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, #f97316, #a855f7);
+      display: grid; place-items: center; color: #fff; font-size: 14px;
+    }
+    .top-pills { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .pill {
+      background: #232429;
+      border: 1px solid #32343b;
+      color: #f3f4f6;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pill.green { background: rgba(16,185,129,.16); border-color: rgba(16,185,129,.4); color: #34d399; }
+    .pill.purple { background: rgba(168,85,247,.22); border-color: rgba(192,132,252,.45); color: #e9d5ff; }
+
+    .dark-wrap { max-width: 440px; margin: 0 auto; padding: 14px; }
+    .balance-card {
+      background: linear-gradient(135deg, #f59e0b, #f97316);
+      color: #111827;
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .balance-amount { font-size: 30px; font-weight: 900; margin-top: 10px; }
+    .wallet-box {
+      width: 54px; height: 54px; border-radius: 14px;
+      background: rgba(255,255,255,.22); display: grid; place-items: center; font-size: 24px;
+    }
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+    .stat-card {
+      background: var(--dark-card); border: 1px solid var(--dark-border);
+      border-radius: 16px; padding: 14px 8px; text-align: center;
+    }
+    .stat-num { font-size: 22px; font-weight: 800; margin: 6px 0 2px; }
+    .stat-lbl { font-size: 12px; color: var(--dark-muted); }
+
+    .actions-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+    .tile {
+      border-radius: 18px; padding: 18px 12px; text-align: center; cursor: pointer;
+      border: 1px solid var(--dark-border);
+    }
+    .tile.red { background: linear-gradient(135deg, #ef4444, #dc2626); border: none; color: #fff; }
+    .tile.dark { background: var(--dark-card); color: #fff; }
+
+    .legend-card, .panel {
+      background: var(--dark-card); border: 1px solid var(--dark-border);
+      border-radius: 16px; padding: 16px; margin-bottom: 14px;
+    }
+    .legend-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 12px; color: #e5e7eb; }
+    .dot { display: inline-block; width: 9px; height: 9px; border-radius: 999px; margin-right: 6px; }
+
+    /* Retrait */
+    .warn-box {
+      background: rgba(220,38,38,.14); border: 1px solid rgba(248,113,113,.35);
+      color: #fca5a5; border-radius: 14px; padding: 14px; font-size: 13px; line-height: 1.5; margin-bottom: 14px;
+    }
+    .step-item { display: flex; gap: 10px; margin-bottom: 12px; align-items: flex-start; }
+    .step-badge {
+      width: 24px; height: 24px; border-radius: 999px; display: grid; place-items: center;
+      font-size: 12px; font-weight: 800; flex-shrink: 0;
+    }
+    .step-badge.ok { background: #9333ea; color: #fff; }
+    .step-badge.wait { background: rgba(245,158,11,.2); color: #fbbf24; border: 1px solid #f59e0b; }
+    .exam-box {
+      background: rgba(245,158,11,.1); border: 1px solid rgba(245,158,11,.35);
+      color: #fde68a; border-radius: 12px; padding: 12px; font-size: 13px; line-height: 1.45; margin-top: 8px;
+    }
+
+    /* Tâches */
+    .task { border: 1px solid var(--dark-border); border-radius: 14px; padding: 12px; margin-bottom: 12px; background: #111114; }
+    .task-media { width: 100%; height: 170px; object-fit: cover; border-radius: 10px; background: #18181b; display: block; margin-bottom: 8px; }
+    .task-fallback {
+      height: 140px; border-radius: 10px; background: #18181b; border: 1px dashed #3f3f46;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      color: #d4d4d8; font-size: 13px; margin-bottom: 8px; gap: 6px;
+    }
+    .task-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .task-actions button { margin-top: 0; padding: 10px; border-radius: 10px; border: 0; font-weight: 700; cursor: pointer; }
+
+    /* Barre du bas */
+    .bottom-nav {
+      position: fixed; left: 0; right: 0; bottom: 0;
+      background: #141518; border-top: 1px solid var(--dark-border);
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px; z-index: 30;
+    }
+    .nav-btn {
+      background: none; border: 0; color: var(--dark-muted);
+      font-size: 11px; font-weight: 700; padding: 6px 2px; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+    }
+    .nav-btn.active { color: #fff; background: #26272d; border-radius: 10px; }
   </style>
 </head>
 <body>
-  <!-- 1. ACCUEIL -->
-  <div class="box" id="view-home">
-    <h2>Ombres de la Nuit</h2>
-    <button class="orange" type="button" onclick="openSignup('STANDARD')">Standard — 6 300 FCFA</button>
-    <button class="primary" type="button" onclick="openLogin()">Se connecter</button>
-  </div>
-
-  <!-- 2. INSCRIPTION -->
-  <div class="box hidden" id="view-signup">
-    <h2>Créer un compte</h2>
-    <input id="s-email" type="email" placeholder="votre@email.com" required />
-    <input id="s-pass" type="password" placeholder="Mot de passe" required />
-    <select id="s-pays">
-      <option>Bénin</option>
-      <option>Côte d'Ivoire</option>
-      <option>Sénégal</option>
-      <option>Togo</option>
-    </select>
-    <button class="orange" type="button" onclick="signup()">Valider l'inscription</button>
-    <button class="light" type="button" onclick="show('view-home')">Retour</button>
-  </div>
-
-  <!-- 3. CONNEXION -->
-  <div class="box hidden" id="view-login">
-    <h2>Connexion</h2>
-    <input id="l-email" type="email" placeholder="votre@email.com" required />
-    <input id="l-pass" type="password" placeholder="Mot de passe" required />
-    <button class="primary" type="button" onclick="login()">Se connecter</button>
-    <button class="light" type="button" onclick="show('view-home')">Retour</button>
-  </div>
-
-  <!-- 4. COMPTE EN ATTENTE -->
-  <div class="box hidden" id="view-wait">
-    <h2>⏳ Compte en attente</h2>
-    <div class="wait-box">
-      <div><strong>Email :</strong> <span id="w-email"></span></div>
-      <div><strong>Pays :</strong> <span id="w-pays"></span></div>
-      <div><strong>Formule :</strong> <span id="w-formule"></span></div>
+  <!-- PARTIE CLAIRE -->
+  <main class="wrap" id="light-wrap">
+    <div id="view-home">
+      <h1 style="margin:0 0 6px;">Ombres de la Nuit</h1>
+      <p style="color:#6b7280; margin:0 0 18px;">Choisissez votre formule ou connectez-vous.</p>
+      <div class="plan">
+        <strong>Standard — 6 300 FCFA</strong>
+        <button class="btn btn-blue" type="button" onclick="openSignup('STANDARD')">Choisir Standard</button>
+      </div>
+      <div class="plan">
+        <strong>Premium — 8 300 FCFA</strong>
+        <button class="btn btn-green" type="button" onclick="openSignup('PREMIUM')">Choisir Premium</button>
+      </div>
+      <div class="plan">
+        <strong>VIP — 15 000 FCFA</strong>
+        <button class="btn btn-orange" type="button" onclick="openSignup('VIP')">Choisir VIP</button>
+      </div>
+      <button class="btn btn-light" type="button" onclick="showLight('view-login')">Se connecter</button>
     </div>
-    <button class="primary" type="button" onclick="activatePin()">Activer (PIN 1234)</button>
-    <button class="danger" type="button" onclick="logout()">Se déconnecter</button>
-  </div>
 
-  <!-- 5. TABLEAU DE BORD + 8 TÂCHES (75 000 FCFA) -->
-  <div class="box hidden" id="view-dash">
-    <div class="solde">
-      <div>Solde : <span id="d-solde">0</span> FCFA</div>
-      <div style="font-size:13px; margin-top:4px;">Likes : <span id="d-likes">0</span> / 8</div>
+    <div id="view-signup" class="hidden">
+      <h2>Créer un compte</h2>
+      <div class="field"><label>E-mail</label><input id="s-email" type="email" placeholder="votre@email.com" /></div>
+      <div class="field"><label>Mot de passe</label><input id="s-pass" type="password" placeholder="••••••••" /></div>
+      <div class="field">
+        <label>Pays</label>
+        <select id="s-pays">
+          <option>Bénin</option>
+          <option>Côte d'Ivoire</option>
+          <option>Sénégal</option>
+          <option>Togo</option>
+        </select>
+      </div>
+      <button class="btn btn-orange" type="button" onclick="signup()">Valider l'inscription</button>
+      <button class="btn btn-light" type="button" onclick="showLight('view-home')">Retour</button>
     </div>
-    <div id="tasks"></div>
-    <button class="danger" type="button" onclick="logout()">Se déconnecter</button>
+
+    <div id="view-login" class="hidden">
+      <h2>Connexion</h2>
+      <div class="field"><label>E-mail</label><input id="l-email" type="email" placeholder="votre@email.com" /></div>
+      <div class="field"><label>Mot de passe</label><input id="l-pass" type="password" placeholder="••••••••" /></div>
+      <button class="btn btn-blue" type="button" onclick="login()">Se connecter</button>
+      <button class="btn btn-light" type="button" onclick="showLight('view-home')">Retour</button>
+    </div>
+
+    <div id="view-wait" class="hidden">
+      <h2>⏳ Compte en attente</h2>
+      <div class="wait-box">
+        <div><strong>Email :</strong> <span id="w-email"></span></div>
+        <div><strong>Pays :</strong> <span id="w-pays"></span></div>
+        <div><strong>Formule :</strong> <span id="w-formule"></span></div>
+      </div>
+      <button class="btn btn-blue" type="button" onclick="activatePin()">Activer (PIN 1234)</button>
+      <button class="btn btn-red" type="button" onclick="logout()">Se déconnecter</button>
+    </div>
+  </main>
+
+  <!-- PARTIE SOMBRE -->
+  <div id="dark-wrap" class="hidden">
+    <header class="top-bar">
+      <div class="brand" onclick="switchTab('home')" style="cursor:pointer;">
+        <div class="brand-icon">▶</div>
+        <div>Google<br/>TV</div>
+      </div>
+      <div class="top-pills">
+        <span class="pill">🌐 FR</span>
+        <span class="pill green" id="top-solde">0 FCFA</span>
+        <button class="pill purple" type="button" onclick="cycleOperator()" id="top-op">MT</button>
+        <button class="pill" type="button" onclick="logout()">Quitter</button>
+      </div>
+    </header>
+
+    <div class="dark-wrap">
+      <!-- ONGLET ACCUEIL -->
+      <section id="tab-home">
+        <div class="balance-card">
+          <div>
+            <div style="font-weight:600;">Bonjour, <span id="d-name">Membre</span> 👋</div>
+            <div style="font-size:13px; opacity:.85;">Votre solde actuel</div>
+            <div class="balance-amount"><span id="d-solde">0</span> FCFA</div>
+          </div>
+          <div class="wallet-box">💼</div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card"><div>👁</div><div class="stat-num" id="s-vues">0</div><div class="stat-lbl">Vues</div></div>
+          <div class="stat-card"><div>♡</div><div class="stat-num" id="s-likes">0</div><div class="stat-lbl">J'aime</div></div>
+          <div class="stat-card"><div>☆</div><div class="stat-num" id="s-favs">0</div><div class="stat-lbl">Favoris</div></div>
+        </div>
+
+        <div class="actions-grid">
+          <div class="tile red" onclick="switchTab('videos')">
+            <div style="font-size:24px; margin-bottom:6px;">▷</div>
+            <div style="font-weight:800;">Vidéos</div>
+            <div style="font-size:12px; opacity:.9;">Gagner maintenant</div>
+          </div>
+          <div class="tile dark" onclick="switchTab('inviter')">
+            <div style="font-size:24px; margin-bottom:6px; color:#f59e0b;">👥</div>
+            <div style="font-weight:800;">Parrainage</div>
+            <div style="font-size:12px; color:#9ca3af;">Inviter des amis</div>
+          </div>
+        </div>
+
+        <div class="legend-card">
+          <div style="font-size:11px; font-weight:800; color:#9ca3af; margin-bottom:10px;">LÉGENDE DES COULEURS</div>
+          <div class="legend-grid">
+            <div><span class="dot" style="background:#ef4444;"></span>Rouge — Action principale, J'aime</div>
+            <div><span class="dot" style="background:#10b981;"></span>Vert — Gains, approuvé</div>
+            <div><span class="dot" style="background:#38bdf8;"></span>Bleu — Vues, infos</div>
+            <div><span class="dot" style="background:#f59e0b;"></span>Ambre — En attente</div>
+            <div style="grid-column:span 2;"><span class="dot" style="background:#fbbf24;"></span>Or — Favoris, parrainage, récompenses</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ONGLET VIDÉOS (3 PHOTOS + 5 VIDÉOS = 75 000 FCFA) -->
+      <section id="tab-videos" class="hidden">
+        <h3 style="margin:0 0 12px;">Tâches du jour (Total : 75 000 FCFA)</h3>
+        <div id="tasks-container"></div>
+      </section>
+
+      <!-- ONGLET FAVORIS -->
+      <section id="tab-favoris" class="hidden">
+        <div class="panel">
+          <h3 style="margin:0 0 8px;">Favoris</h3>
+          <div id="favs-list" style="color:#d1d5db; font-size:14px;">Aucun favori pour le moment.</div>
+        </div>
+      </section>
+
+      <!-- ONGLET TIRAGES -->
+      <section id="tab-tirages" class="hidden">
+        <div class="panel">
+          <h3 style="margin:0 0 8px;">Tirages</h3>
+          <p style="color:#9ca3af; font-size:14px;">Bonus quotidiens et récompenses de fidélité.</p>
+          <button class="btn btn-orange" type="button" onclick="claimBonus()">Réclamer le bonus (+2 500 FCFA)</button>
+        </div>
+      </section>
+
+      <!-- ONGLET RETRAIT -->
+      <section id="tab-retrait" class="hidden">
+        <h2 style="margin:0 0 12px;">Retrait</h2>
+        <div class="panel">
+          <div style="font-size:12px; color:#9ca3af;">Solde disponible</div>
+          <div style="font-size:28px; font-weight:900; margin-top:4px;"><span id="r-solde">0</span> FCFA</div>
+        </div>
+
+        <div class="warn-box">
+          Vous devez configurer votre numéro de paiement avec une somme de 27000 FCFA auprès d'un administrateur avant de pouvoir effectuer un retrait
+        </div>
+
+        <div class="panel">
+          <div style="display:flex; justify-content:space-between; margin-bottom:12px;">
+            <strong>Demandes de configuration</strong>
+            <span style="color:#9ca3af; font-size:13px;" id="r-op-label">MTN Mobile Money</span>
+          </div>
+
+          <div class="step-item">
+            <span class="step-badge ok">✓</span>
+            <div>
+              <div style="font-weight:700;">Demande envoyée</div>
+              <div style="font-size:12px; color:#9ca3af;">Informations soumises pour <span id="r-op-sub">MTN Mobile Money</span></div>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <span class="step-badge wait">⏱</span>
+            <div style="flex:1;">
+              <div style="font-weight:700; color:#fbbf24;">En examen</div>
+              <div class="exam-box">
+                Vos informations de paiement ont été soumises. Veuillez contacter votre représentant pour payer les frais avant que la validation soit effectuée.
+              </div>
+            </div>
+          </div>
+
+          <div class="field" style="margin-top:12px;">
+            <label style="color:#9ca3af;">Numéro de téléphone</label>
+            <input id="r-phone" type="tel" placeholder="Ex: 97000000" style="background:#1f2024; color:#fff; border-color:#32343b;" />
+          </div>
+          <button class="btn btn-blue" type="button" onclick="savePhone()">Enregistrer la demande</button>
+        </div>
+      </section>
+
+      <!-- ONGLET INVITER -->
+      <section id="tab-inviter" class="hidden">
+        <div class="panel">
+          <h3 style="margin:0 0 8px;">Parrainage</h3>
+          <p style="color:#9ca3af; font-size:14px;">Partagez votre lien d'invitation :</p>
+          <div id="ref-link" style="background:#1f2024; padding:12px; border-radius:10px; font-size:13px; word-break:break-all;"></div>
+        </div>
+      </section>
+    </div>
+
+    <nav class="bottom-nav">
+      <button class="nav-btn" data-tab="videos" onclick="switchTab('videos')">▷<span>Vidéos</span></button>
+      <button class="nav-btn" data-tab="favoris" onclick="switchTab('favoris')">☆<span>Favoris</span></button>
+      <button class="nav-btn" data-tab="tirages" onclick="switchTab('tirages')">🎁<span>Tirages</span></button>
+      <button class="nav-btn active" data-tab="retrait" onclick="switchTab('retrait')">⬇<span>Retrait</span></button>
+      <button class="nav-btn" data-tab="inviter" onclick="switchTab('inviter')">👥<span>Inviter</span></button>
+    </nav>
   </div>
 
   <script>
     var PIN = '1234';
+    var OPS = ['MT', 'MO', 'OM'];
+    var OP_NAMES = { MT: 'MTN Mobile Money', MO: 'Moov Money', OM: 'Orange Money' };
     var TASKS = [
-      { id: 1, label: 'Photo 1', gain: 7500 },
-      { id: 2, label: 'Photo 2', gain: 7500 },
-      { id: 3, label: 'Photo 3', gain: 7500 },
-      { id: 4, label: 'Vidéo 1', gain: 10500 },
-      { id: 5, label: 'Vidéo 2', gain: 10500 },
-      { id: 6, label: 'Vidéo 3', gain: 10500 },
-      { id: 7, label: 'Vidéo 4', gain: 10500 },
-      { id: 8, label: 'Vidéo 5', gain: 10500 }
+      { id: 1, kind: 'image', label: 'Photo 1', gain: 7500, src: 'photo1.jpg' },
+      { id: 2, kind: 'image', label: 'Photo 2', gain: 7500, src: 'photo2.jpg' },
+      { id: 3, kind: 'image', label: 'Photo 3', gain: 7500, src: 'photo3.jpg' },
+      { id: 4, kind: 'video', label: 'Vidéo 1', gain: 10500, src: 'video1.mp4' },
+      { id: 5, kind: 'video', label: 'Vidéo 2', gain: 10500, src: 'video2.mp4' },
+      { id: 6, kind: 'video', label: 'Vidéo 3', gain: 10500, src: 'video3.mp4' },
+      { id: 7, kind: 'video', label: 'Vidéo 4', gain: 10500, src: 'video4.mp4' },
+      { id: 8, kind: 'video', label: 'Vidéo 5', gain: 10500, src: 'video5.mp4' }
     ];
 
-    function show(id) {
-      ['view-home', 'view-signup', 'view-login', 'view-wait', 'view-dash'].forEach(function (v) {
+    function fmt(n) { return Number(n || 0).toLocaleString('fr-FR'); }
+    function getUsers() { return JSON.parse(localStorage.getItem('vl_users') || '[]'); }
+    function setUsers(u) { localStorage.setItem('vl_users', JSON.stringify(u)); }
+    function cur() { return JSON.parse(localStorage.getItem('vl_cur') || 'null'); }
+    function saveCur(u) {
+      localStorage.setItem('vl_cur', JSON.stringify(u));
+      setUsers(getUsers().map(function (x) { return x.email === u.email ? u : x; }));
+    }
+
+    function showLight(id) {
+      document.body.classList.remove('dark');
+      document.getElementById('dark-wrap').classList.add('hidden');
+      document.getElementById('light-wrap').classList.remove('hidden');
+      ['view-home', 'view-signup', 'view-login', 'view-wait'].forEach(function (v) {
         document.getElementById(v).classList.add('hidden');
       });
       document.getElementById(id).classList.remove('hidden');
-      document.body.classList.toggle('dark', id === 'view-dash');
     }
 
-    function getUsers() { return JSON.parse(localStorage.getItem('vl_users') || '[]'); }
-    function setUsers(u) { localStorage.setItem('vl_users', JSON.stringify(u)); }
-    function current() { return JSON.parse(localStorage.getItem('vl_cur') || 'null'); }
-
-    function saveCurrent(u) {
-      localStorage.setItem('vl_cur', JSON.stringify(u));
-      var users = getUsers().map(function (x) { return x.email === u.email ? u : x; });
-      setUsers(users);
-    }
-
-    function openSignup(formule) { window._formule = formule; show('view-signup'); }
-    function openLogin() { show('view-login'); }
+    function openSignup(f) { window._formule = f; showLight('view-signup'); }
 
     function signup() {
       var email = document.getElementById('s-email').value.trim().toLowerCase();
       var pass = document.getElementById('s-pass').value;
       var pays = document.getElementById('s-pays').value;
       if (!email || !pass) return alert('Remplissez e-mail et mot de passe.');
-
-      var users = getUsers();
-      var user = { email: email, pass: pass, pays: pays, formule: window._formule || 'STANDARD', active: false, solde: 0, likes: [] };
-      users = users.filter(function (x) { return x.email !== email; }).concat([user]);
+      var u = { email: email, pass: pass, pays: pays, formule: window._formule || 'STANDARD', active: false, solde: 0, vues: 0, likes: [], favs: [], phone: '', op: 'MT' };
+      var users = getUsers().filter(function (x) { return x.email !== email; }).concat([u]);
       setUsers(users);
-      saveCurrent(user);
-      renderUser(user);
+      saveCur(u);
+      renderUser(u);
     }
 
     function login() {
@@ -128,65 +445,5 @@
       var pass = document.getElementById('l-pass').value;
       var found = getUsers().find(function (x) { return x.email === email && x.pass === pass; });
       if (!found) return alert('Identifiants invalides.');
-      saveCurrent(found);
-      renderUser(found);
-    }
-
-    function renderUser(u) {
-      if (u.active) {
-        renderDash(u);
-        show('view-dash');
-      } else {
-        document.getElementById('w-email').textContent = u.email;
-        document.getElementById('w-pays').textContent = u.pays;
-        document.getElementById('w-formule').textContent = u.formule;
-        show('view-wait');
-      }
-    }
-
-    function activatePin() {
-      var pin = prompt('Entrez le PIN admin :');
-      if (pin !== PIN) return alert('PIN incorrect.');
-      var u = current();
-      if (!u) return;
-      u.active = true;
-      saveCurrent(u);
-      renderUser(u);
-    }
-
-    function renderDash(u) {
-      document.getElementById('d-solde').textContent = (u.solde || 0).toLocaleString('fr-FR');
-      document.getElementById('d-likes').textContent = (u.likes || []).length;
-      document.getElementById('tasks').innerHTML = TASKS.map(function (t) {
-        var done = (u.likes || []).indexOf(t.id) !== -1;
-        return '<div class="task"><strong>' + t.label + '</strong> (+' + t.gain.toLocaleString('fr-FR') + ' FCFA)' +
-          '<button class="' + (done ? 'light' : 'primary') + '" type="button" onclick="likeTask(' + t.id + ')">' +
-          (done ? '❤️ Liké' : '♡ Liker') + '</button></div>';
-      }).join('');
-    }
-
-    function likeTask(id) {
-      var u = current();
-      var t = TASKS.find(function (x) { return x.id === id; });
-      if (!u || !t) return;
-      u.likes = u.likes || [];
-      if (u.likes.indexOf(id) === -1) {
-        u.likes.push(id);
-        u.solde = (u.solde || 0) + t.gain;
-        saveCurrent(u);
-      }
-      renderDash(u);
-    }
-
-    function logout() {
-      localStorage.removeItem('vl_cur');
-      show('view-home');
-    }
-
-    (function init() {
-      var u = current();
-      if (u) renderUser(u);
-    })();
-  </script>
-</body>
-</html>
+      saveCur(found);
+      r
