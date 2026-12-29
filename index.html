@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Formulaire d'inscription">
+  <title>Inscription</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; padding: 24px;
+      display: grid; place-items: center;
+      font-family: Arial, sans-serif; background: #f3f5f9; color: #172033;
+    }
+    .card {
+      width: 100%; max-width: 440px; padding: 30px;
+      background: white; border-radius: 18px;
+      box-shadow: 0 12px 35px rgba(20, 35, 70, .10);
+    }
+    h1 { margin: 0 0 8px; text-align: center; }
+    .intro { margin: 0 0 24px; text-align: center; color: #667085; }
+    label { display: block; margin: 15px 0 7px; font-weight: 600; }
+    input {
+      width: 100%; padding: 13px 14px; border: 1px solid #ccd3df;
+      border-radius: 9px; font-size: 16px;
+    }
+    input:focus { outline: 2px solid #9bb8ff; border-color: #3867e8; }
+    button {
+      width: 100%; margin-top: 22px; padding: 14px;
+      border: 0; border-radius: 9px; background: #2457d6;
+      color: white; font-size: 16px; font-weight: 700; cursor: pointer;
+    }
+    button:hover { background: #1946b8; }
+    #message { margin-top: 16px; text-align: center; color: #475467; }
+    .note { margin-top: 18px; font-size: 12px; color: #7a8495; text-align: center; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Créer un compte</h1>
+    <p class="intro">Remplissez le formulaire pour vous inscrire.</p>
+
+    <form id="signup-form">
+      <label for="fullname">Nom et prénom</label>
+      <input id="fullname" name="fullname" type="text" autocomplete="name" required>
+
+      <label for="email">Adresse e-mail</label>
+      <input id="email" name="email" type="email" autocomplete="email" required>
+
+      <label for="phone">Numéro WhatsApp (facultatif)</label>
+      <input id="phone" name="phone" type="tel" autocomplete="tel">
+
+      <label for="password">Mot de passe</label>
+      <input id="password" name="password" type="password" minlength="8"
+             autocomplete="new-password" required>
+
+      <button type="submit">S'inscrire</button>
+      <p id="message" role="status" aria-live="polite"></p>
+    </form>
+
+    <p class="note">Démo : ce formulaire n'enregistre pas encore les inscriptions.</p>
+  </main>
+
+  <script>
+    document.getElementById('signup-form').addEventListener('submit', function (event) {
+      event.preventDefault();
+      document.getElementById('message').textContent =
+        "Le formulaire fonctionne visuellement. Il faudra le connecter à une base de données pour enregistrer les inscriptions.";
+    });
+  </script>
+</body>
+</html>
