@@ -1,1 +1,233 @@
-<!doctype html><html lang="fr"><head>  <meta charset="utf-8" />  <meta name="viewport" content="width=device-width, initial-scale=1" />  <title>Ombres de la Nuit</title>  <style>    :root {      --bg: #f3f4f6;      --card: #ffffff;      --text: #111827;      --muted: #6b7280;      --border: #e5e7eb;      --blue: #2563eb;      --green: #16a34a;      --orange: #f97316;      --yellow: #f59e0b;      --red: #dc2626;    }    * { box-sizing: border-box; }    body {      margin: 0;      font-family: system-ui, -apple-system, sans-serif;      background: var(--bg);      color: var(--text);      padding: 18px 14px 96px;    }    .wrap {      max-width: 440px;      margin: 0 auto;      background: var(--card);      border-radius: 20px;      padding: 28px 20px;      box-shadow: 0 10px 30px rgba(0,0,0,.06);    }    .hidden { display: none; }    .hero { text-align: center; }    .logo {      width: 68px;      height: 68px;      margin: 0 auto 14px;      border-radius: 16px;      background: var(--blue);      color: #fff;      font-weight: 800;      font-size: 24px;      display: grid;      place-items: center;    }    h1 { margin: 0 0 8px; font-size: 26px; }    .lead { margin: 0 0 20px; color: var(--muted); line-height: 1.45; }    .btn {      display: block;      width: 100%;      padding: 14px 16px;      border-radius: 12px;      border: 0;      font-weight: 700;      font-size: 15px;      cursor: pointer;      text-decoration: none;      text-align: center;    }    .btn-blue { background: var(--blue); color: #fff; margin-bottom: 10px; }    .btn-light { background: #f3f4f6; color: var(--text); }    .btn-green { background: var(--green); color: #fff; }    .btn-orange { background: var(--yellow); color: #fff; }    .btn-submit { background: #ff7a00; color: #fff; margin-top: 8px; font-size: 16px; }    .btn-logout {      background: #fff;      color: var(--red);      border: 1px solid #fecaca;      margin-top: 12px;    }    h2 { font-size: 18px; margin: 26px 0 14px; }    .plan {      border: 1px solid var(--border);      border-radius: 16px;      padding: 18px;      margin-bottom: 14px;      background: #fff;    }    .plan.vip { border-color: var(--yellow); }    .badge {      display: inline-block;      background: var(--yellow);      color: #fff;      font-size: 11px;      font-weight: 800;      padding: 4px 8px;      border-radius: 6px;      margin-bottom: 8px;    }    .plan-name { font-weight: 700; font-size: 16px; }    .price { font-size: 28px; font-weight: 800; margin: 6px 0; }    .price.blue { color: var(--blue); }    .price.green { color: var(--green); }    .price.orange { color: var(--yellow); }    .meta { color: var(--muted); font-size: 14px; margin: 0 0 14px; line-height: 1.4; }    .login-box {      border: 1px solid var(--border);      border-radius: 16px;      padding: 18px;      text-align: center;      margin-top: 16px;    }    /* Formulaires */    .back-btn {      background: none;      border: none;      color: var(--muted);      font-size: 14px;      font-weight: 600;      padding: 0;      margin-bottom: 14px;      cursor: pointer;    }    .form-title {      text-align: center;      font-size: 26px;      font-weight: 800;      margin: 0 0 6px;    }    .form-sub {      text-align: center;      color: var(--muted);      font-size: 15px;      margin: 0 0 22px;    }    .field { margin-bottom: 16px; }    .field label {      display: block;      font-size: 14px;      font-weight: 700;      color: #374151;      margin-bottom: 6px;    }    .field input,    .field select {      width: 100%;      padding: 13px 14px;      border: 1px solid var(--border);      border-radius: 12px;      font-size: 15px;      color: var(--text);      background: #fff;      outline: none;    }    .field select { background: #f3f4f6; }    .field input:focus,    .field select:focus {      border-color: var(--orange);    }    .switch-link {      text-align: center;      margin-top: 16px;      font-size: 14px;      color: var(--muted);    }    .switch-link a {      color: #4b5563;      text-decoration: none;      font-weight: 600;    }    .error-msg {      color: var(--red);      font-size: 14px;      text-align: center;      margin-bottom: 12px;      font-weight: 600;    }    /* Écran Compte en attente */    .pending-icon {      font-size: 48px;      text-align: center;      margin: 10px 0 14px;    }    .pending-title {      text-align: center;      font-size: 26px;      font-weight: 800;      margin: 0 0 10px;    }    .pending-text {      text-align: center;      color: var(--muted);      font-size: 15px;      line-height: 1.5;      margin: 0 0 22px;    }    .info-card {      background: #fffbeb;      border: 1px solid #fde68a;      border-radius: 14px;      padding: 16px;      margin-bottom: 22px;      font-size: 15px;      line-height: 1.8;    }    .info-card strong { color: #111827; }    .formule-highlight {      color: #d97706;      font-weight: 800;      text-transform: uppercase;    }    /* Bouton flottant vert avec badge 1 */    .support {      position: fixed;      right: 18px;      bottom: 18px;      width: 58px;      height: 58px;      border-radius: 999px;      background: #16a34a;      color: #fff;      display: grid;      place-items: center;      font-size: 24px;      text-decoration: none;      box-shadow: 0 8px 20px rgba(0,0,0,.18);    }    .support-badge {      position: absolute;      top: -2px;      right: -2px;      width: 22px;      height: 22px;      border-radius: 999px;      background: #dc2626;      color: #fff;      font-size: 12px;      font-weight: 700;      display: grid;      place-items: center;    }  </style></head><body>  <main class="wrap">    <!-- ÉCRAN 1 : OFFRES -->    <div id="view-offres">      <section class="hero">        <div class="logo">TV</div>        <h1>Ombres de la Nuit</h1>        <p class="lead">Une expérience vidéo repensée pour transformer chaque session en un parcours interactif et captivant.</p>        <a class="btn btn-blue" href="#offres">Obtenir 3 mois offerts</a>        <a class="btn btn-light" href="#offres">Découvrir les Offres</a>      </section>      <section id="offres">        <h2>Étape 1 : Choisissez votre formule</h2>        <article class="plan">          <div class="plan-name">Standard</div>          <div class="price blue">6 300 FCFA</div>          <p class="meta">Bonus de 3% | Gains de 50.000 à 75.000 FCFA / jour.</p>          <button class="btn btn-blue" type="button" onclick="ouvrirInscription('STANDARD')">Choisir la formule Standard</button>        </article>        <article class="plan">          <div class="plan-name">Premium</div>          <div class="price green">8 300 FCFA</div>          <p class="meta">Bonus de 6% | Gains de 90.000 à 140.000 FCFA / jour.</p>          <button class="btn btn-green" type="button" onclick="ouvrirInscription('PREMIUM')">Choisir la formule Premium</button>        </article>        <article class="plan vip">          <span class="badge">POPULAIRE</span>          <div class="plan-name">VIP</div>          <div class="price orange">15 000 FCFA</div>          <p class="meta">Bonus de 10% | Gains de 250.000 à 320.000 FCFA / jour.</p>          <button class="btn btn-orange" type="button" onclick="ouvrirInscription('VIP')">Choisir la formule Populaire</button>        </article>      </section>      <section class="login-box">        <div class="plan-name">Déjà membre ? Connexion</div>        <p class="meta">Entrez vos identifiants pour accéder à votre espace.</p>        <button class="btn btn-light" type="button" onclick="ouvrirConnexion()">Se connecter</button>      </section>    </div>    <!-- ÉCRAN 2 : FORMULAIRE CRÉER UN COMPTE -->    <div id="view-inscription" class="hidden">      <button class="back-btn" type="button" onclick="afficherVue('view-offres')">← Retour aux offres</button>      <h1 class="form-title">Créer un compte</h1>      <p class="form-sub" id="formule-choisie">Rejoignez la plateforme</p>      <form onsubmit="validerCompte(event)">        <div class="field">          <label for="nom">Nom</label>          <input id="nom" type="text" placeholder="Dupont" required />        </div>        <div class="field">          <label for="prenom">Prénom</label>          <input id="prenom" type="text" placeholder="Jean" required />        </div>        <div class="field">          <label for="dob">Date de naissance</label>          <input id="dob" type="date" required />        </div>        <div class="field">          <label for="email">E-mail</label>          <input id="email" type="email" placeholder="votre@email.com" required />        </div>        <div class="field">          <label for="password">Mot de passe</label>          <input id="password" type="password" placeholder="........" required />        </div>        <div class="field">          <label for="pays">Pays (Afrique)</label>          <select id="pays" required>            <option value="">Sélectionnez votre pays</option>            <option>Bénin</option>            <option>Burkina Faso</option>            <option>Cameroun</option>            <option>Congo-Brazzaville</option>            <option>Congo-Kinshasa (RDC)</option>            <option>Côte d'Ivoire</option>            <option>Gabon</option>            <option>Guinée</option>            <option>Mali</option>            <option>Niger</option>            <option>Sénégal</option>            <option>Togo</option>            <option>Autre pays</option>          </select>        </div>        <div id="signup-error" class="error-msg hidden"></div>        <button class="btn btn-submit" type="submit">Créer mon compte</button>        <div class="switch-link">          <a href="#" onclick="event.preventDefault(); ouvrirConnexion();">Déjà un compte ? Connectez-vous</a>        </div>      </form>    </div>    <!-- ÉCRAN 3 : CONNEXION -->    <div id="view-connexion" class="hidden">      <button class="back-btn" type="button" onclick="afficherVue('view-offres')">← Retour aux offres</button>      <h1 class="form-title">Connexion</h1>      <p class="form-sub">Entrez vos identifiants pour accéder à votre espace.</p>      <form onsubmit="connecterCompte(event)">        <div class="field">          <label for="login-email">E-mail</label>          <input id="login-email" type="email" placeholder="votre@email.com" required />        </div>        <div class="field">          <label for="login-password">Mot de passe</label>          <input id="login-password" type="password" placeholder="........" required />        </div>        <div id="login-error" class="error-msg hidden"></div>        <button class="btn btn-submit" type="submit">Se connecter</button>        <div class="switch-link">          <a href="#" onclick="event.preventDefault(); ouvrirInscription('STANDARD');">Pas encore de compte ? S'inscrire</a>        </div>      </form>    </div>    <!-- ÉCRAN 4 : COMPTE EN ATTENTE -->    <div id="view-attente" class="hidden">      <div class="pending-icon">⏳</div>      <h1 class="pending-title">Compte en attente</h1>      <p class="pending-text">        Votre compte a bien été créé. Il est actuellement en attente d'activation par un administrateur.      </p>      <div class="info-card">        <div><strong>Email :</strong> <span id="info-email"></span></div>        <div><strong>Pays :</strong> <span id="info-pays"></span></div>        <div><strong>Formule choisie :</strong> <span id="info-formule" class="formule-highlight"></span></div>      </div>      <button class="btn btn-light" type="button" onclick="alert('L\'assistance vous contactera très bientôt.')">Contacter l'assistance</button>      <button class="btn btn-logout" type="button" onclick="seDeconnecter()">Se déconnecter</button>    </div>  </main>  <a class="support" href="#offres" aria-label="Support">    💬    <span class="support-badge">1</span>  </a>  <script>    var formuleSelectionnee = 'STANDARD';    function afficherVue(id) {      ['view-offres', 'view-inscription', 'view-connexion', 'view-attente'].forEach(function (v) {        document.getElementById(v).classList.add('hidden');      });      document.getElementById(id).classList.remove('hidden');      window.scrollTo({ top: 0, behavior: 'smooth' });    }    function ouvrirInscription(formule) {      formuleSelectionnee = formule;      document.getElementById('formule-choisie').textContent = 'Formule choisie : ' + formule;      document.getElementById('signup-error').classList.add('hidden');      afficherVue('view-inscription');    }    function ouvrirConnexion() {      document.getElementById('login-error').classList.add('hidden');      afficherVue('view-connexion');    }    function getUsers() {      try {        return JSON.parse(localStorage.getItem('vl_users') || '[]');      } catch (e) {        return [];      }    }    function saveUsers(users) {      localStorage.setItem('vl_users', JSON.stringify(users));    }    function afficherCompteEnAttente(user) {      document.getElementById('info-email').textContent = user.email;      document.getElementById('info-pays').textContent = user.pays;      document.getElementById('info-formule').textContent = user.formule;      afficherVue('view-attente');    }    function validerCompte(event) {      event.preventDefault();      var nom = document.getElementById('nom').value.trim();      var prenom = document.getElementById('prenom').value.trim();      var dob = document.getElementById('dob').value;      var email = document.getElementById('email').value.trim().toLowerCase();      var password = document.getElementById('password').value;      var pays = document.getElementById('pays').value;      var err = document.getElementById('signup-error');      var users = getUsers();      var existe = users.some(function (u) { return u.email === email; });      if (existe) {        err.textContent = 'Un compte existe déjà avec cet e-mail. Connectez-vous.';        err.classList.remove('hidden');        return;      }      var newUser = {        nom: nom,        prenom: prenom,        dob: dob,        email: email,        password: password,        pays: pays,        formule: formuleSelectionnee      };      users.push(newUser);      saveUsers(users);      localStorage.setItem('vl_current_user', JSON.stringify(newUser));      afficherCompteEnAttente(newUser);    }    function connecterCompte(event) {      event.preventDefault();      var email = document.getElementById('login-email').value.trim().toLowerCase();      var password = document.getElementById('login-password').value;      var err = document.getElementById('login-error');      var users = getUsers();      var found = users.find(function (u) {        return u.email === email && u.password === password;      });      if (!found) {        err.textContent = 'E-mail ou mot de passe incorrect.';        err.classList.remove('hidden');        return;      }      localStorage.setItem('vl_current_user', JSON.stringify(found));      afficherCompteEnAttente(found);    }    function seDeconnecter() {      localStorage.removeItem('vl_current_user');      afficherVue('view-offres');    }    // Au chargement : si déjà connecté, afficher directement "Compte en attente"    (function init() {      try {        var saved = localStorage.getItem('vl_current_user');        if (saved) {          afficherCompteEnAttente(JSON.parse(saved));        }      } catch (e) {}    })();  </script></body></html>
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ombres de la Nuit</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #f3f4f6; margin: 0; padding: 18px; }
+    body.dark { background: #0b0b0c; color: #f9fafb; }
+    .box { max-width: 420px; margin: 0 auto; background: #fff; color: #111827; padding: 22px; border-radius: 16px; }
+    body.dark .box { background: #161618; color: #f9fafb; border: 1px solid #27272a; }
+    .hidden { display: none; }
+    button { width: 100%; padding: 12px; border: 0; border-radius: 10px; font-weight: 700; cursor: pointer; margin-top: 8px; }
+    .primary { background: #2563eb; color: #fff; }
+    .orange { background: #f97316; color: #fff; }
+    .light { background: #e5e7eb; color: #111827; }
+    .danger { background: #dc2626; color: #fff; }
+    .green { background: #16a34a; color: #fff; }
+    input, select { width: 100%; padding: 11px; margin: 6px 0 12px; border: 1px solid #d1d5db; border-radius: 10px; box-sizing: border-box; }
+    .wait-box { background: #fffbeb; border: 1px solid #fde68a; color: #111827; padding: 14px; border-radius: 12px; line-height: 1.7; }
+    .solde { background: linear-gradient(135deg, #f59e0b, #f97316); color: #111827; padding: 18px; border-radius: 14px; margin-bottom: 14px; font-weight: 800; }
+    .task { border: 1px solid #27272a; border-radius: 14px; padding: 12px; margin-bottom: 12px; background: #111114; }
+    .task-media { width: 100%; height: 175px; object-fit: cover; border-radius: 10px; background: #000; display: block; margin-bottom: 10px; }
+    .task-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .task-actions button { margin-top: 0; }
+  </style>
+</head>
+<body>
+  <!-- 1. ACCUEIL -->
+  <div class="box" id="view-home">
+    <h2>Ombres de la Nuit</h2>
+    <button class="orange" type="button" onclick="openSignup('STANDARD')">Standard — 6 300 FCFA</button>
+    <button class="primary" type="button" onclick="openLogin()">Se connecter</button>
+  </div>
+
+  <!-- 2. INSCRIPTION -->
+  <div class="box hidden" id="view-signup">
+    <h2>Créer un compte</h2>
+    <input id="s-email" type="email" placeholder="votre@email.com" required />
+    <input id="s-pass" type="password" placeholder="Mot de passe" required />
+    <select id="s-pays">
+      <option>Bénin</option>
+      <option>Côte d'Ivoire</option>
+      <option>Sénégal</option>
+      <option>Togo</option>
+    </select>
+    <button class="orange" type="button" onclick="signup()">Valider l'inscription</button>
+    <button class="light" type="button" onclick="show('view-home')">Retour</button>
+  </div>
+
+  <!-- 3. CONNEXION -->
+  <div class="box hidden" id="view-login">
+    <h2>Connexion</h2>
+    <input id="l-email" type="email" placeholder="votre@email.com" required />
+    <input id="l-pass" type="password" placeholder="Mot de passe" required />
+    <button class="primary" type="button" onclick="login()">Se connecter</button>
+    <button class="light" type="button" onclick="show('view-home')">Retour</button>
+  </div>
+
+  <!-- 4. COMPTE EN ATTENTE -->
+  <div class="box hidden" id="view-wait">
+    <h2>⏳ Compte en attente</h2>
+    <div class="wait-box">
+      <div><strong>Email :</strong> <span id="w-email"></span></div>
+      <div><strong>Pays :</strong> <span id="w-pays"></span></div>
+      <div><strong>Formule :</strong> <span id="w-formule"></span></div>
+    </div>
+    <button class="primary" type="button" onclick="activatePin()">Activer (PIN 1234)</button>
+    <button class="danger" type="button" onclick="logout()">Se déconnecter</button>
+  </div>
+
+  <!-- 5. TABLEAU DE BORD + 8 TÂCHES VISUELLES (75 000 FCFA) -->
+  <div class="box hidden" id="view-dash">
+    <div class="solde">
+      <div>Solde : <span id="d-solde">0</span> FCFA</div>
+      <div style="font-size:13px; margin-top:4px;">
+        Likes : <span id="d-likes">0</span> / 8 • Partages : <span id="d-shares">0</span>
+      </div>
+    </div>
+    <div id="tasks"></div>
+    <button class="danger" type="button" onclick="logout()">Se déconnecter</button>
+  </div>
+
+  <script>
+    var PIN = '1234';
+    var TASKS = [
+      { id: 1, kind: 'image', label: 'Photo 1', gain: 7500, src: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=70' },
+      { id: 2, kind: 'image', label: 'Photo 2', gain: 7500, src: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=70' },
+      { id: 3, kind: 'image', label: 'Photo 3', gain: 7500, src: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=70' },
+      { id: 4, kind: 'video', label: 'Vidéo 1', gain: 10500, src: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4' },
+      { id: 5, kind: 'video', label: 'Vidéo 2', gain: 10500, src: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4' },
+      { id: 6, kind: 'video', label: 'Vidéo 3', gain: 10500, src: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4' },
+      { id: 7, kind: 'video', label: 'Vidéo 4', gain: 10500, src: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4' },
+      { id: 8, kind: 'video', label: 'Vidéo 5', gain: 10500, src: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4' }
+    ];
+
+    function show(id) {
+      ['view-home', 'view-signup', 'view-login', 'view-wait', 'view-dash'].forEach(function (v) {
+        document.getElementById(v).classList.add('hidden');
+      });
+      document.getElementById(id).classList.remove('hidden');
+      document.body.classList.toggle('dark', id === 'view-dash');
+    }
+
+    function getUsers() { return JSON.parse(localStorage.getItem('vl_users') || '[]'); }
+    function setUsers(u) { localStorage.setItem('vl_users', JSON.stringify(u)); }
+    function current() { return JSON.parse(localStorage.getItem('vl_cur') || 'null'); }
+
+    function saveCurrent(u) {
+      localStorage.setItem('vl_cur', JSON.stringify(u));
+      var users = getUsers().map(function (x) { return x.email === u.email ? u : x; });
+      setUsers(users);
+    }
+
+    function openSignup(formule) { window._formule = formule; show('view-signup'); }
+    function openLogin() { show('view-login'); }
+
+    function signup() {
+      var email = document.getElementById('s-email').value.trim().toLowerCase();
+      var pass = document.getElementById('s-pass').value;
+      var pays = document.getElementById('s-pays').value;
+      if (!email || !pass) return alert('Remplissez e-mail et mot de passe.');
+
+      var users = getUsers();
+      var user = { email: email, pass: pass, pays: pays, formule: window._formule || 'STANDARD', active: false, solde: 0, likes: [], shares: [] };
+      users = users.filter(function (x) { return x.email !== email; }).concat([user]);
+      setUsers(users);
+      saveCurrent(user);
+      renderUser(user);
+    }
+
+    function login() {
+      var email = document.getElementById('l-email').value.trim().toLowerCase();
+      var pass = document.getElementById('l-pass').value;
+      var found = getUsers().find(function (x) { return x.email === email && x.pass === pass; });
+      if (!found) return alert('Identifiants invalides.');
+      saveCurrent(found);
+      renderUser(found);
+    }
+
+    function renderUser(u) {
+      if (u.active) {
+        renderDash(u);
+        show('view-dash');
+      } else {
+        document.getElementById('w-email').textContent = u.email;
+        document.getElementById('w-pays').textContent = u.pays;
+        document.getElementById('w-formule').textContent = u.formule;
+        show('view-wait');
+      }
+    }
+
+    function activatePin() {
+      var pin = prompt('Entrez le PIN admin :');
+      if (pin !== PIN) return alert('PIN incorrect.');
+      var u = current();
+      if (!u) return;
+      u.active = true;
+      saveCurrent(u);
+      renderUser(u);
+    }
+
+    function renderDash(u) {
+      var likes = u.likes || [];
+      var shares = u.shares || [];
+      document.getElementById('d-solde').textContent = (u.solde || 0).toLocaleString('fr-FR');
+      document.getElementById('d-likes').textContent = likes.length;
+      document.getElementById('d-shares').textContent = shares.length;
+
+      document.getElementById('tasks').innerHTML = TASKS.map(function (t) {
+        var liked = likes.indexOf(t.id) !== -1;
+        var shared = shares.indexOf(t.id) !== -1;
+        var mediaHtml = t.kind === 'video'
+          ? '<video class="task-media" src="' + t.src + '" controls playsinline preload="metadata"></video>'
+          : '<img class="task-media" src="' + t.src + '" alt="' + t.label + '" loading="lazy" />';
+
+        return (
+          '<div class="task">' +
+            mediaHtml +
+            '<div><strong>' + t.label + '</strong> (+' + t.gain.toLocaleString('fr-FR') + ' FCFA)</div>' +
+            '<div class="task-actions" style="margin-top:8px;">' +
+              '<button class="' + (liked ? 'light' : 'primary') + '" type="button" onclick="likeTask(' + t.id + ')">' +
+                (liked ? '❤️ Liké' : '♡ Liker') +
+              '</button>' +
+              '<button class="' + (shared ? 'green' : 'orange') + '" type="button" onclick="shareTask(' + t.id + ')">' +
+                (shared ? '✓ Partagé' : '↗ Partager') +
+              '</button>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join('');
+    }
+
+    function likeTask(id) {
+      var u = current();
+      var t = TASKS.find(function (x) { return x.id === id; });
+      if (!u || !t) return;
+      u.likes = u.likes || [];
+      if (u.likes.indexOf(id) === -1) {
+        u.likes.push(id);
+        u.solde = (u.solde || 0) + t.gain;
+        saveCurrent(u);
+      }
+      renderDash(u);
+    }
+
+    function shareTask(id) {
+      var u = current();
+      var t = TASKS.find(function (x) { return x.id === id; });
+      if (!u || !t) return;
+      u.shares = u.shares || [];
+      if (u.shares.indexOf(id) === -1) u.shares.push(id);
+      saveCurrent(u);
+      renderDash(u);
+      if (navigator.share) {
+        navigator.share({ title: t.label, url: location.href }).catch(function () {});
+      } else {
+        alert(t.label + ' partagée !');
+      }
+    }
+
+    function logout() {
+      localStorage.removeItem('vl_cur');
+      show('view-home');
+    }
+
+    (function init() {
+      var u = current();
+      if (u) renderUser(u);
+    })();
+  </script>
+</body>
+</html>
